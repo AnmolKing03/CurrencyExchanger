@@ -1,78 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
-    <link rel="manifest" href="favicon/site.webmanifest">
-    <link rel="mask-icon" href="favicon/safari-pinned-tab.svg" color="#5bbad5">
-    <meta name="msapplication-TileColor" content="#2d89ef">
-    <meta name="theme-color" content="#ffffff">
-
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
-    <script src="https://kit.fontawesome.com/7da658bf79.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="resource/style.css">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E6EEE0">
+<title>Currency Exchanger – live rates for 160+ currencies</title>
+<meta name="description" content="Convert between 160+ world currencies, gold, silver and crypto with live exchange rates and trend charts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3425'/%3E%3Cpath d='M16 26h30l-7-7M48 38H18l7 7' stroke='%23F7F9F1' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <div class="container">
-        <div class="jumbotron">
-            <div class="wrapper">
-                <img src="icon/exchange.svg" alt="Logo">
-                <h1>Simple Currency Converter</h1>
-                <p>Choose the currency and the amounts to get the exchange rate</p>
-            </div>
-
-            <div class="box">
-                <div class="row">
-                    <div class="col col-12 col-lg-5 first">
-                        <div class="from">
-                            <label for="from">FROM</label>
-
-                            <input class="currency" type="number" id="from-input" placeholder="Enter currency" value="1">
-
-                            <select class="currency_select" name="from" id="from">
-                                <option value="USD">USD</option>
-                            </select>
-                
-                        </div>
-                    </div>
-
-                    <div class="col col-12 col-lg-2 mb-4 mb-lg-0">
-                        <a href="#" class="swap"><i class="fas fa-exchange-alt"></i></a>
-                    </div>
-
-                    <div class="col col-12 col-lg-5 second">
-                        <div class="to">
-                            <label for="to">TO</label>
-
-                            <input class="currency" type="number" id="to-input" placeholder="ConversionRate" value="" disabled/>
-
-                            <select class="currency_select" name="to" id="to">
-                                <option value="USD">USD</option>
-                            </select> 
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="conversion_rate">
-                <div class="box conversion_rate-box">
-                    <p id="conversion_rate_p">1 USD = 1.00 USD</p>
-                </div>
-            </div>
-
-        </div>
+<div class="wrap">
+  <main class="note">
+    <div class="band">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F3425"/><path d="M16 26h30l-7-7M48 38H18l7 7" stroke="#F6F9F0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><h1>Currency Exchanger</h1><p class="sub">160+ currencies, gold, silver and crypto</p></div>
+      </div>
+      <div class="tools">
+        <span class="stamp" id="stamp" data-kind="loading"><i></i><span id="stampTxt">Loading</span></span>
+        <button class="iconbtn" id="refresh" aria-label="Refresh rates" title="Refresh rates">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        </button>
+      </div>
     </div>
 
+    <div class="fields">
+      <section class="panel">
+        <label class="lbl" for="amtFrom">From</label>
+        <button class="curbtn" id="btnFrom" aria-haspopup="dialog"></button>
+        <input class="amt" id="amtFrom" inputmode="decimal" autocomplete="off" aria-label="Amount to convert">
+      </section>
+      <div class="mid"><button class="swap" id="swap" aria-label="Swap currencies">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4 3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>
+      </button></div>
+      <section class="panel">
+        <label class="lbl" for="amtTo">To</label>
+        <button class="curbtn" id="btnTo" aria-haspopup="dialog"></button>
+        <input class="amt" id="amtTo" inputmode="decimal" autocomplete="off" aria-label="Converted amount">
+      </section>
+    </div>
 
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script>
-    <script src="resource/script.js"></script>
+    <div class="rate">
+      <div><strong id="rateMain">—</strong><span id="rateInv"></span></div>
+      <button class="copy" id="copy">Copy result</button>
+    </div>
+    <p class="fine" id="fine">Rates are indicative mid-market rates, not what a bank or exchange will charge.</p>
+  </main>
+
+  <div class="grid">
+    <section class="card">
+      <div class="head">
+        <div><h2>Trend</h2><p class="hint" id="chartHint"></p></div>
+        <div class="ranges" role="group" aria-label="Chart range">
+          <button data-d="7" aria-pressed="false">7D</button>
+          <button data-d="30" aria-pressed="true">1M</button>
+          <button data-d="90" aria-pressed="false">3M</button>
+          <button data-d="365" aria-pressed="false">1Y</button>
+        </div>
+      </div>
+      <div class="chart" id="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>Quick compare</h2>
+      <p class="hint" id="cmpHint"></p>
+      <ul class="list" id="cmp"></ul>
+      <button class="add" id="addCur">Add a currency</button>
+    </section>
+  </div>
+
+  <footer>
+    <p>Made by <b>Anmol Ratan</b> · <b>Currency Intelligence Engine</b> · <a href="privacy.html">Privacy &amp; Data Sources</a></p>
+  </footer>
+</div>
+
+<dialog id="picker" aria-label="Choose a currency">
+  <div class="pk">
+    <header>
+      <input id="q" type="search" placeholder="Search by code or name, e.g. INR or rupee" autocomplete="off" aria-label="Search currencies">
+      <button class="close" id="pkClose" aria-label="Close">✕</button>
+    </header>
+    <div class="rows" id="rows"></div>
+  </div>
+</dialog>
+
+<script src="script.js" defer></script>
 </body>
 </html>
